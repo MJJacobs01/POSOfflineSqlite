@@ -1,24 +1,55 @@
 <resources>
     <string name="app_name">Point Of Sale</string>
 
-    <!--db name-->
-    <string name="product">product</string>
-    <string name="product_detail">product_detail</string>
-    <string name="category">category_product</string>
-    <string name="category_detail">category_product_detail</string>
-    <string name="store">store</string>
-    <string name="store_detail">store_detail</string>
-    <string name="user">user</string>
-    <string name="order">order</string>
-    <string name="order_detail">order_detail</string>
+    <!-- Login / Register -->
     <string name="pos_icon">POS Icon</string>
     <string name="username">Username</string>
     <string name="password">Password</string>
     <string name="login">Login</string>
     <string name="or">- OR -</string>
     <string name="create_new_account">Create new account</string>
-    <string name="forgot_password">Forgot password?</string>
-    <string name="offline_pos">Offline POS</string>
-    <string name="navigate_back_icon">Navigate back icon</string>
-    <string name="more_options">More options</string>
+    <string name="full_name">Full name</string>
+    <string name="email">Email</string>
+
+    <!-- Home -->
+    <string name="home_greeting">Welcome, %1$s</string>
+    <string name="my_stores">My Stores</string>
+    <string name="logout">Logout</string>
+
+    <!-- Stores -->
+    <string name="no_stores">No stores yet. Tap + to create one.</string>
+    <string name="create_store">Create Store</string>
+    <string name="store_name">Store name</string>
+    <string name="address">Address</string>
+    <string name="latitude">Latitude</string>
+    <string name="longitude">Longitude</string>
+    <string name="description">Description</string>
+    <string name="pick_image">Pick image</string>
+    <string name="image_selected">Image selected</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+
+    <!-- Catalogue: categories &amp; products -->
+    <string name="products">Products</string>
+    <string name="no_categories">No categories yet. Tap + to add one.</string>
+    <string name="add_category">Add Category</string>
+    <string name="category_name">Category name</string>
+    <string name="delete">Delete</string>
+    <string name="no_products">No products yet.</string>
+    <string name="add_product">Add Product</string>
+    <string name="product_name">Product name</string>
+    <string name="price_buy">Buy price</string>
+    <string name="price_sell">Sell price</string>
+    <string name="quantity">Quantity</string>
+
+    <!-- Checkout -->
+    <string name="checkout">Checkout</string>
+    <string name="buyer_name">Buyer name</string>
+    <string name="total">Total</string>
+    <string name="place_order">Place Order</string>
+    <string name="decrease">Decrease quantity</string>
+    <string name="increase">Increase quantity</string>
+
+    <!-- Common -->
+    <string name="navigate_back_icon">Navigate back</string>
 </resources>

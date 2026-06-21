@@ -1,117 +1,59 @@
 package com.lupawktu.possqlite.ui.components
 
-import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
-import androidx.compose.material.icons.*
-import androidx.compose.material.icons.filled.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.ui.*
-import androidx.compose.ui.graphics.*
-import androidx.compose.ui.res.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import com.lupawktu.possqlite.R
-import com.lupawktu.possqlite.ui.theme.*
-import kotlinx.coroutines.channels.*
 
 /**
  * Created by MJ Jacobs on 2024/01/01 at 14:11
+ *
+ * Reusable Material3 [Scaffold] wrapper shared by every screen. It standardises the top app bar
+ * (title + optional back button) and snackbar host so individual screens only supply their body.
+ *
+ * @param title             text shown in the top app bar.
+ * @param modifier          modifier applied to the scaffold root.
+ * @param onNavigateBack    invoked when the back arrow is tapped; pass `null` to hide the arrow
+ *                          (e.g. on top-level destinations like Login or Home).
+ * @param snackbarHostState host state the caller can use to show snackbars.
+ * @param actions           optional top-app-bar action items (e.g. a checkout button).
+ * @param content           the screen body; receives the scaffold's content [PaddingValues] which it
+ *                          must apply to its root so content is not drawn under the app bar.
  */
-
-@Composable
-fun AppScaffold(
-    modifier: Modifier = Modifier,
-    state: AppScaffoldState,
-    onNavigateBackIconClicked: () -> Unit,
-    content: @Composable () -> Unit
-) {
-    val snackBarHostState = remember { SnackbarHostState() }
-    
-    Scaffold(
-        modifier = modifier
-            .fillMaxSize(),
-        topBar = {
-            if (!state.shouldTopAppBarBeVisible) return@Scaffold
-            TopBar(
-                title = state.topBarTitle,
-                shouldBackNavigationIconBeVisible = state.shouldBackNavigationIconBeVisible,
-                onNavigateBackIconClicked = onNavigateBackIconClicked
-            )
-        },
-        snackbarHost = {
-            SnackbarHost(
-                hostState = snackBarHostState
-            )
-        },
-        content = { padding ->
-            Box(
-                modifier = Modifier.padding(
-                    top = padding.calculateTopPadding().plus(normalPadding),
-                    bottom = padding.calculateBottomPadding().plus(normalPadding),
-                    start = normalPadding,
-                    end = normalPadding
-                )
-            ) {
-                content()
-            }
-        }
-    )
-    
-    LaunchedEffect(key1 = state.snackBarMessage) {
-        if (state.snackBarMessage.isEmpty()) return@LaunchedEffect
-        snackBarHostState.showSnackbar(
-            message = state.snackBarMessage
-        )
-    }
-}
-
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun TopBar(
+fun AppScaffold(
     title: String,
-    shouldBackNavigationIconBeVisible: Boolean = true,
-    onNavigateBackIconClicked: () -> Unit
+    modifier: Modifier = Modifier,
+    onNavigateBack: (() -> Unit)? = null,
+    snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
+    actions: @Composable RowScope.() -> Unit = {},
+    content: @Composable (PaddingValues) -> Unit
 ) {
-    //  TODO: 2024/01/01 - Add in logic for the menu items for the more menu
-    
-    TopAppBar(
-        modifier = Modifier
-            .fillMaxWidth(),
-        title = {
-            Text(
-                text = title
-            )
-        },
-        navigationIcon = {
-            if (!shouldBackNavigationIconBeVisible) return@TopAppBar
-            IconButton(
-                onClick = onNavigateBackIconClicked,
-                content = {
-                    Icon(
-                        imageVector = Icons.Default.ArrowBack,
-                        contentDescription = stringResource(R.string.navigate_back_icon)
-                    )
-                }
-            )
-        },
-        actions = {
-            IconButton(
-                onClick = {
-                
+    Scaffold(
+        modifier = modifier.fillMaxSize(),
+        topBar = {
+            TopAppBar(
+                title = { Text(text = title) },
+                navigationIcon = {
+                    //  Only show the back arrow when the caller provided a handler.
+                    if (onNavigateBack != null) {
+                        IconButton(onClick = onNavigateBack) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                contentDescription = stringResource(R.string.navigate_back_icon)
+                            )
+                        }
+                    }
                 },
-                content = {
-                    Icon(
-                        imageVector = Icons.Default.MoreVert,
-                        contentDescription = stringResource(R.string.more_options),
-                    )
-                }
+                actions = actions
             )
-        }
+        },
+        snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
+        content = content
     )
 }
-
-data class AppScaffoldState(
-    val topBarTitle: String = "",
-    val shouldTopAppBarBeVisible: Boolean = false,
-    val shouldBackNavigationIconBeVisible: Boolean = false,
-    val snackBarMessage: String = ""
-)
