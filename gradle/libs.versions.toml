@@ -1,14 +1,37 @@
-# Version catalog — POSSQLite step-1 modernisation.
+# Version catalog — POSSQLite.
 #
-# Versions mirror the proven NotesPiQwen4 baseline (specs/HANDOFF-20261213.md §2):
-# AGP 9.5.3 / Gradle 9.6.0 / espresso pinned 3.8.0-alpha04 (3.7.0 crashes
-# instrumented tests on API 37 devices — android-test#2507).
-#
-# Later migration phases will add Kotlin/Compose/Hilt/Room/Nav3 entries and the
-# build-logic convention plugins; step 1 keeps a single :app module on Java.
+# Step-1 entries (appcompat/material/espresso pin etc.) are kept as-is; the
+# Phase-01 additions mirror the proven NotesPiQwen4 baseline
+# (specs/done/20261224-HANDOFF-20261213.md §2): AGP 9.5.3 / Gradle 9.6.0 /
+# espresso pinned 3.8.0-alpha04 (3.7.0 crashes instrumented tests on API 37
+# devices — android-test#2507).
 [versions]
 agp = "9.5.3"
 
+# --- Phase-01 baseline (NotesPiQwen4-proven) -------------------------------
+kotlin = "2.2.10"
+ksp = "2.3.15"
+hilt = "2.61"
+# Room falls back to 2.8.5 because 3.0.3 does not exist on Google Maven
+# (latest stable is 2.8.5) — documented in the NotesPiQwen4 phase file.
+room = "2.8.5"
+# Nav3 1.0.1: back-stack persistence proven from the sources jar (NotesPi phase-08).
+navigation3 = "1.0.1"
+composeBom = "2026.02.01"
+lifecycleRuntimeKtx = "2.11.1"
+activityCompose = "1.13.0"
+coreKtx = "1.19.1"
+turbine = "1.2.1"
+coroutines = "1.11.0"
+# Robolectric + androidx.test core for JVM-hosted unit tests (PosLog tag
+# assertions via ShadowLog; later phases host Room on the JVM).
+robolectric = "4.18.1"
+androidxTestCore = "1.7.0"
+# Compose Material icons (Icons.Filled.Add etc.). material3 1.5.x no longer
+# pulls this in transitively; Google froze the artifact at 1.7.x, so pin it.
+materialIcons = "1.7.8"
+
+# --- Step-1 entries (kept) --------------------------------------------------
 # AndroidX UI (replaces support libraries + design 26.0.0-alpha1).
 appcompat = "1.8.0"
 material = "1.14.0"
@@ -26,6 +49,7 @@ androidxTestRunner = "1.7.0"
 espressoCore = "3.8.0-alpha04"
 
 [libraries]
+# --- Step-1 libraries (kept) ------------------------------------------------
 androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
 androidx-material = { group = "com.google.android.material", name = "material", version.ref = "material" }
 androidx-annotation = { group = "androidx.annotation", name = "annotation", version.ref = "annotation" }
@@ -38,5 +62,62 @@ androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "a
 androidx-test-runner = { group = "androidx.test", name = "runner", version.ref = "androidxTestRunner" }
 androidx-espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espressoCore" }
 
+# --- Phase-01 baseline libraries --------------------------------------------
+androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
+androidx-lifecycle-runtime-ktx = { group = "androidx.lifecycle", name = "lifecycle-runtime-ktx", version.ref = "lifecycleRuntimeKtx" }
+androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }
+
+# Compose (BOM-managed artifacts).
+androidx-compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "composeBom" }
+androidx-compose-ui = { group = "androidx.compose.ui", name = "ui" }
+androidx-compose-ui-graphics = { group = "androidx.compose.ui", name = "ui-graphics" }
+androidx-compose-ui-tooling = { group = "androidx.compose.ui", name = "ui-tooling" }
+androidx-compose-ui-tooling-preview = { group = "androidx.compose.ui", name = "ui-tooling-preview" }
+androidx-compose-material3 = { group = "androidx.compose.material3", name = "material3" }
+androidx-compose-material-icons-core = { group = "androidx.compose.material", name = "material-icons-core", version.ref = "materialIcons" }
+
+# Navigation 3 (NavKey + entryProvider/NavDisplay host) — wired up in later phases.
+androidx-navigation3-runtime = { group = "androidx.navigation3", name = "navigation3-runtime", version.ref = "navigation3" }
+androidx-navigation3-ui = { group = "androidx.navigation3", name = "navigation3-ui", version.ref = "navigation3" }
+
+# Hilt (KSP codegen — never kapt).
+hilt-android = { group = "com.google.dagger", name = "hilt-android", version.ref = "hilt" }
+hilt-android-compiler = { group = "com.google.dagger", name = "hilt-android-compiler", version.ref = "hilt" }
+
+# Room (KSP codegen).
+room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "room" }
+room-ktx = { group = "androidx.room", name = "room-ktx", version.ref = "room" }
+room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "room" }
+
+# Coroutines / Flow test stack.
+kotlinx-coroutines-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-core", version.ref = "coroutines" }
+kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "coroutines" }
+turbine = { group = "app.cash.turbine", name = "turbine", version.ref = "turbine" }
+
+# Robolectric hosts Android behaviour (ShadowLog for PosLog, later Room) on the JVM.
+robolectric = { group = "org.robolectric", name = "robolectric", version.ref = "robolectric" }
+androidx-test-core = { group = "androidx.test", name = "core", version.ref = "androidxTestCore" }
+
+# Build-logic classpath (AGP/Kotlin/KSP/Hilt Gradle plugins used by convention plugins).
+# NB: the AGP alias is `agp`, not `android-gradle-plugin`, because the generated
+# catalog member `gradlePlugin` collides with Gradle's Project.gradlePlugin DSL.
+agp = { group = "com.android.tools.build", name = "gradle", version.ref = "agp" }
+kotlin-gradle = { group = "org.jetbrains.kotlin", name = "kotlin-gradle-plugin", version.ref = "kotlin" }
+ksp-gradle = { group = "com.google.devtools.ksp", name = "com.google.devtools.ksp.gradle.plugin", version.ref = "ksp" }
+hilt-gradle = { group = "com.google.dagger", name = "hilt-android-gradle-plugin", version.ref = "hilt" }
+
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
+android-library = { id = "com.android.library", version.ref = "agp" }
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
+hilt-android = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
+
+# Convention plugins (implemented in build-logic/, wired via
+# pluginManagement.includeBuild in settings.gradle.kts — no version needed).
+pos-android-application = { id = "pos.android.application" }
+pos-android-library = { id = "pos.android.library" }
+pos-android-compose = { id = "pos.android.compose" }
+pos-android-hilt = { id = "pos.android.hilt" }
+pos-jvm-library = { id = "pos.jvm.library" }

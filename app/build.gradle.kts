@@ -1,11 +1,11 @@
-// Application module — step-1 modernised build (specs/HANDOFF-20261213.md §3).
-//
-// SDK/toolchain decisions per the handoff: compileSdk 37 via AGP 9's release()
-// helper (plain `compileSdk = 37` fails — max supported API 36.1; see
-// sdk-37-build skill), minSdk 26, targetSdk 37, Java 11 source/target.
-// Single module, Java sources, no Kotlin/Hilt/Room/Compose yet.
+// Application module — phase-01: converted to the pos.android.application
+// convention plugin (build-logic/). SDK/toolchain decisions (compileSdk 37
+// via AGP 9's release() helper with minorApiLevel 1, minSdk 26, targetSdk 37,
+// Java 11, instrumentation runner, shared unit-test stack) now live in the
+// convention — this file keeps app identity, lint baseline, build types and
+// dependencies. Still Java sources; Kotlin conversion is phase 02/03.
 plugins {
-    alias(libs.plugins.android.application)
+    alias(libs.plugins.pos.android.application)
 }
 
 android {
@@ -14,23 +14,10 @@ android {
     // `com.lupawktu.poswithrealmdb`) — interview decision #2.
     namespace = "com.lupawktu.possqlite"
 
-    compileSdk {
-        version = release(37) { minorApiLevel = 1 }
-    }
-
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
-    }
-
     defaultConfig {
         applicationId = "com.lupawktu.possqlite"
-        minSdk = 26
-        targetSdk = 37
         versionCode = 1
         versionName = "1.0"
-
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     lint {
@@ -58,6 +45,11 @@ android {
 }
 
 dependencies {
+    // Core modules (phase-01 skeleton; type-safe project accessors).
+    implementation(projects.core.model)
+    implementation(projects.core.logging)
+    implementation(projects.core.designsystem)
+
     // AndroidX UI (replaces support-v7/appcompat-v7 25.3.1 + design
     // 26.0.0-alpha1 + gridlayout-v7 — gridlayout dropped, nothing uses it).
     implementation(libs.androidx.appcompat)
@@ -67,8 +59,8 @@ dependencies {
     implementation(libs.androidx.viewpager)
     implementation(libs.androidx.drawerlayout)
 
-    // Unit tests.
-    testImplementation(libs.junit)
+    // Unit tests: JUnit4 + coroutines-test + Turbine come from the
+    // pos.android.application convention's shared test stack.
 
     // Instrumentation tests (androidx.test; espresso pinned 3.8.0-alpha04 —
     // 3.7.0 crashes on API 37 devices, android-test#2507).
