@@ -1,71 +1,25 @@
-package com.lupawktu.possqlite.store;
+package com.lupawktu.possqlite.store
 
 /**
- * Created by Mind on 6/1/2017.
+ * Legacy store-detail-row holder (the `store_detail` table).
+ *
+ * Phase-02: converted from Java. JavaBean → Kotlin data class with nullable
+ * properties; same Java getters/setters and legacy field names preserved for
+ * interop. Note the legacy `descripition` misspelling is kept AS-IS — it is
+ * the JavaBean property behind getDescripition()/setDescripition(), used by
+ * [StoreProses] for the `description` column, and read by the Java
+ * DisplayStoreAdapter (unchanged until phase 03).
+ *
+ * Java UI (DisplayStore/DisplayStoreAdapter) only reads getName() and uses
+ * this type as a list element — it never constructs instances, so the data
+ * class shape is safe.
  */
-
-public class StoreDetailModel {
-    private String id_store;
-    private String name;
-    private String address;
-    private String descripition;
-    private String latitude;
-    private String longitude;
-    private byte[] image;
-
-    public String getId_store() {
-        return id_store;
-    }
-
-    public void setId_store(String id_store) {
-        this.id_store = id_store;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public String getAddress() {
-        return address;
-    }
-
-    public void setAddress(String address) {
-        this.address = address;
-    }
-
-    public String getDescripition() {
-        return descripition;
-    }
-
-    public void setDescripition(String descripition) {
-        this.descripition = descripition;
-    }
-
-    public String getLatitude() {
-        return latitude;
-    }
-
-    public void setLatitude(String latitude) {
-        this.latitude = latitude;
-    }
-
-    public String getLongitude() {
-        return longitude;
-    }
-
-    public void setLongitude(String longitude) {
-        this.longitude = longitude;
-    }
-
-    public byte[] getImage() {
-        return image;
-    }
-
-    public void setImage(byte[] image) {
-        this.image = image;
-    }
-}
+data class StoreDetailModel(
+    var id_store: String? = null,
+    var name: String? = null,
+    var address: String? = null,
+    var descripition: String? = null,
+    var latitude: String? = null,
+    var longitude: String? = null,
+    var image: ByteArray? = null,
+)

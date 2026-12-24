@@ -1,26 +1,35 @@
-package com.lupawktu.possqlite.PublicMethod;
+package com.lupawktu.possqlite.PublicMethod
 
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
-import java.util.Date;
+import java.text.ParseException
+import java.text.SimpleDateFormat
+import java.util.Date
 
 /**
- * Created by Mind on 6/1/2017.
+ * Legacy "datetime string -> epoch millis string" helper.
+ *
+ * Phase-02: converted from Java, behaviour-identical. Unparseable input
+ * yields "0" (the ParseException is swallowed); null input raises NPE,
+ * because only ParseException is caught — both locked in by
+ * GetTimeMiliSecondTest. The parameter stays nullable to match the legacy
+ * Java contract (Java callers could pass null; the NPE is the behaviour).
  */
+class GetTimeMiliSecond {
 
-public class GetTimeMiliSecond {
-
-    public String timeMiliSecond(String datetime) {
-        long timeInMilliseconds = 0;
-        String timemilis = datetime;
-        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+    @android.annotation.SuppressLint("SimpleDateFormat")
+    fun timeMiliSecond(datetime: String?): String {
+        var timeInMilliseconds = 0L
+        val sdf = SimpleDateFormat("yyyy-MM-dd HH:mm:ss")
         try {
-            Date mDate = sdf.parse(timemilis);
-            timeInMilliseconds = mDate.getTime();
-            System.out.println("Date in milli :: " + timeInMilliseconds);
-        } catch (ParseException e) {
-            e.printStackTrace();
+            // `!!` on both ends reproduces the legacy NPE-on-null exactly:
+            // a null datetime threw inside parse() (propagates — only
+            // ParseException is caught), and a null parse result would have
+            // thrown at mDate.getTime(). Neither is reachable for valid input.
+            val mDate: Date? = sdf.parse(datetime!!)
+            timeInMilliseconds = mDate!!.time
+            println("Date in milli :: $timeInMilliseconds")
+        } catch (e: ParseException) {
+            e.printStackTrace()
         }
-        return String.valueOf(timeInMilliseconds);
+        return timeInMilliseconds.toString()
     }
 }

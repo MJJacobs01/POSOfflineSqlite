@@ -26,133 +26,144 @@
     <issue
         id="Range"
         message="Value must be ≥ 0 but `getColumnIndex` can be -1"
-        errorLine1="                categoryModel.setId_category(detailData.getString(detailData.getColumnIndex(&quot;id_category&quot;)));"
-        errorLine2="                                                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        errorLine1="                    id_category = detailData.getString(detailData.getColumnIndex(&quot;id_category&quot;)),"
+        errorLine2="                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/lupawktu/possqlite/productcategory/PCProses.java"
-            line="76"
-            column="67"/>
+            file="src/main/java/com/lupawktu/possqlite/productcategory/PCProses.kt"
+            line="89"
+            column="56"/>
     </issue>
 
     <issue
         id="Range"
         message="Value must be ≥ 0 but `getColumnIndex` can be -1"
-        errorLine1="                categoryModel.setId_store(detailData.getString(detailData.getColumnIndex(&quot;id_store&quot;)));"
-        errorLine2="                                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        errorLine1="                    id_store = detailData.getString(detailData.getColumnIndex(&quot;id_store&quot;)),"
+        errorLine2="                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/lupawktu/possqlite/productcategory/PCProses.java"
-            line="77"
+            file="src/main/java/com/lupawktu/possqlite/productcategory/PCProses.kt"
+            line="90"
+            column="53"/>
+    </issue>
+
+    <issue
+        id="Range"
+        message="Value must be ≥ 0 but `getColumnIndex` can be -1"
+        errorLine1="                    name = detailData.getString(detailData.getColumnIndex(&quot;name&quot;)),"
+        errorLine2="                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/lupawktu/possqlite/productcategory/PCProses.kt"
+            line="91"
+            column="49"/>
+    </issue>
+
+    <issue
+        id="Range"
+        message="Value must be ≥ 0 but `getColumnIndex` can be -1"
+        errorLine1="                    create_at = detailData.getString(detailData.getColumnIndex(&quot;create_at&quot;)),"
+        errorLine2="                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/lupawktu/possqlite/productcategory/PCProses.kt"
+            line="92"
+            column="54"/>
+    </issue>
+
+    <issue
+        id="Range"
+        message="Value must be ≥ 0 but `getColumnIndex` can be -1"
+        errorLine1="                    id_store = cursor.getString(cursor.getColumnIndex(&quot;id_store&quot;)),"
+        errorLine2="                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/lupawktu/possqlite/store/StoreProses.kt"
+            line="123"
+            column="49"/>
+    </issue>
+
+    <issue
+        id="Range"
+        message="Value must be ≥ 0 but `getColumnIndex` can be -1"
+        errorLine1="                    name = cursor.getString(cursor.getColumnIndex(&quot;name&quot;)),"
+        errorLine2="                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/lupawktu/possqlite/store/StoreProses.kt"
+            line="124"
+            column="45"/>
+    </issue>
+
+    <issue
+        id="Range"
+        message="Value must be ≥ 0 but `getColumnIndex` can be -1"
+        errorLine1="                    address = cursor.getString(cursor.getColumnIndex(&quot;address&quot;)),"
+        errorLine2="                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/lupawktu/possqlite/store/StoreProses.kt"
+            line="125"
+            column="48"/>
+    </issue>
+
+    <issue
+        id="Range"
+        message="Value must be ≥ 0 but `getColumnIndex` can be -1"
+        errorLine1="                    descripition = cursor.getString(cursor.getColumnIndex(&quot;description&quot;)),"
+        errorLine2="                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/lupawktu/possqlite/store/StoreProses.kt"
+            line="126"
+            column="53"/>
+    </issue>
+
+    <issue
+        id="Range"
+        message="Value must be ≥ 0 but `getColumnIndex` can be -1"
+        errorLine1="                    latitude = cursor.getString(cursor.getColumnIndex(&quot;latitude&quot;)),"
+        errorLine2="                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/lupawktu/possqlite/store/StoreProses.kt"
+            line="127"
+            column="49"/>
+    </issue>
+
+    <issue
+        id="Range"
+        message="Value must be ≥ 0 but `getColumnIndex` can be -1"
+        errorLine1="                    longitude = cursor.getString(cursor.getColumnIndex(&quot;longitude&quot;)),"
+        errorLine2="                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/lupawktu/possqlite/store/StoreProses.kt"
+            line="128"
+            column="50"/>
+    </issue>
+
+    <issue
+        id="Range"
+        message="Value must be ≥ 0 but `getColumnIndex` can be -1"
+        errorLine1="                    image = cursor.getBlob(cursor.getColumnIndex(&quot;image&quot;)),"
+        errorLine2="                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/lupawktu/possqlite/store/StoreProses.kt"
+            line="129"
+            column="44"/>
+    </issue>
+
+    <issue
+        id="WrongConstant"
+        message="Must be one or more of: Context.MODE_PRIVATE, Context.MODE_WORLD_READABLE, Context.MODE_WORLD_WRITEABLE, Context.MODE_MULTI_PROCESS"
+        errorLine1="    private val pref = context.getSharedPreferences(PREF_NAME, PRIVATE_MODE)"
+        errorLine2="                                                               ~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/lupawktu/possqlite/PublicMethod/SessionLogin.kt"
+            line="19"
             column="64"/>
     </issue>
 
     <issue
-        id="Range"
-        message="Value must be ≥ 0 but `getColumnIndex` can be -1"
-        errorLine1="                categoryModel.setName(detailData.getString(detailData.getColumnIndex(&quot;name&quot;)));"
-        errorLine2="                                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        id="WrongConstant"
+        message="Must be one or more of: Context.MODE_PRIVATE, Context.MODE_WORLD_READABLE, Context.MODE_WORLD_WRITEABLE, Context.MODE_MULTI_PROCESS"
+        errorLine1="    private val pref = context.getSharedPreferences(PREF_NAME, PRIVATE_MODE)"
+        errorLine2="                                                               ~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/lupawktu/possqlite/productcategory/PCProses.java"
-            line="78"
-            column="60"/>
-    </issue>
-
-    <issue
-        id="Range"
-        message="Value must be ≥ 0 but `getColumnIndex` can be -1"
-        errorLine1="                categoryModel.setCreate_at(detailData.getString(detailData.getColumnIndex(&quot;create_at&quot;)));"
-        errorLine2="                                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/lupawktu/possqlite/productcategory/PCProses.java"
-            line="79"
-            column="65"/>
-    </issue>
-
-    <issue
-        id="Range"
-        message="Value must be ≥ 0 but `getColumnIndex` can be -1"
-        errorLine1="                storeDetailModel.setId_store(cursor.getString(cursor.getColumnIndex(&quot;id_store&quot;)));"
-        errorLine2="                                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/lupawktu/possqlite/store/StoreProses.java"
-            line="104"
-            column="63"/>
-    </issue>
-
-    <issue
-        id="Range"
-        message="Value must be ≥ 0 but `getColumnIndex` can be -1"
-        errorLine1="                storeDetailModel.setName(cursor.getString(cursor.getColumnIndex(&quot;name&quot;)));"
-        errorLine2="                                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/lupawktu/possqlite/store/StoreProses.java"
-            line="105"
-            column="59"/>
-    </issue>
-
-    <issue
-        id="Range"
-        message="Value must be ≥ 0 but `getColumnIndex` can be -1"
-        errorLine1="                storeDetailModel.setAddress(cursor.getString(cursor.getColumnIndex(&quot;address&quot;)));"
-        errorLine2="                                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/lupawktu/possqlite/store/StoreProses.java"
-            line="106"
-            column="62"/>
-    </issue>
-
-    <issue
-        id="Range"
-        message="Value must be ≥ 0 but `getColumnIndex` can be -1"
-        errorLine1="                storeDetailModel.setDescripition(cursor.getString(cursor.getColumnIndex(&quot;description&quot;)));"
-        errorLine2="                                                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/lupawktu/possqlite/store/StoreProses.java"
-            line="107"
-            column="67"/>
-    </issue>
-
-    <issue
-        id="Range"
-        message="Value must be ≥ 0 but `getColumnIndex` can be -1"
-        errorLine1="                storeDetailModel.setLatitude(cursor.getString(cursor.getColumnIndex(&quot;latitude&quot;)));"
-        errorLine2="                                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/lupawktu/possqlite/store/StoreProses.java"
-            line="108"
-            column="63"/>
-    </issue>
-
-    <issue
-        id="Range"
-        message="Value must be ≥ 0 but `getColumnIndex` can be -1"
-        errorLine1="                storeDetailModel.setLongitude(cursor.getString(cursor.getColumnIndex(&quot;longitude&quot;)));"
-        errorLine2="                                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/lupawktu/possqlite/store/StoreProses.java"
-            line="109"
+            file="src/main/java/com/lupawktu/possqlite/PublicMethod/SetDefaultStore.kt"
+            line="23"
             column="64"/>
-    </issue>
-
-    <issue
-        id="Range"
-        message="Value must be ≥ 0 but `getColumnIndex` can be -1"
-        errorLine1="                storeDetailModel.setImage(cursor.getBlob(cursor.getColumnIndex(&quot;image&quot;)));"
-        errorLine2="                                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/lupawktu/possqlite/store/StoreProses.java"
-            line="110"
-            column="58"/>
-    </issue>
-
-    <issue
-        id="SimpleDateFormat"
-        message="To get local formatting use `getDateInstance()`, `getDateTimeInstance()`, or `getTimeInstance()`, or use `new SimpleDateFormat(String template, Locale locale)` with for example `Locale.US` for ASCII dates."
-        errorLine1="        SimpleDateFormat sdf = new SimpleDateFormat(&quot;yyyy-MM-dd HH:mm:ss&quot;);"
-        errorLine2="                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/com/lupawktu/possqlite/PublicMethod/GetTimeMiliSecond.java"
-            line="16"
-            column="32"/>
     </issue>
 
     <issue
@@ -189,6 +200,61 @@
     </issue>
 
     <issue
+        id="GradleDependency"
+        message="A newer version of androidx.navigation3:navigation3-runtime than 1.0.1 is available: 1.2.2"
+        errorLine1="navigation3 = &quot;1.0.1&quot;"
+        errorLine2="              ~~~~~~~">
+        <location
+            file="$HOME/Documents/Projects/TestProjects/Android/POSOfflineSqlite/gradle/libs.versions.toml"
+            line="19"
+            column="15"/>
+    </issue>
+
+    <issue
+        id="GradleDependency"
+        message="A newer version of androidx.navigation3:navigation3-ui than 1.0.1 is available: 1.2.2"
+        errorLine1="navigation3 = &quot;1.0.1&quot;"
+        errorLine2="              ~~~~~~~">
+        <location
+            file="$HOME/Documents/Projects/TestProjects/Android/POSOfflineSqlite/gradle/libs.versions.toml"
+            line="19"
+            column="15"/>
+    </issue>
+
+    <issue
+        id="GradleDependency"
+        message="A newer version of androidx.compose:compose-bom than 2026.02.01 is available: 2026.12.00"
+        errorLine1="composeBom = &quot;2026.02.01&quot;"
+        errorLine2="             ~~~~~~~~~~~~">
+        <location
+            file="$HOME/Documents/Projects/TestProjects/Android/POSOfflineSqlite/gradle/libs.versions.toml"
+            line="20"
+            column="14"/>
+    </issue>
+
+    <issue
+        id="GradleDependency"
+        message="A newer version of androidx.activity:activity-compose than 1.13.0 is available: 1.13.1"
+        errorLine1="activityCompose = &quot;1.13.0&quot;"
+        errorLine2="                  ~~~~~~~~">
+        <location
+            file="$HOME/Documents/Projects/TestProjects/Android/POSOfflineSqlite/gradle/libs.versions.toml"
+            line="22"
+            column="19"/>
+    </issue>
+
+    <issue
+        id="GradleDependency"
+        message="A newer version of androidx.core:core-ktx than 1.19.1 is available: 1.20.0"
+        errorLine1="coreKtx = &quot;1.19.1&quot;"
+        errorLine2="          ~~~~~~~~">
+        <location
+            file="$HOME/Documents/Projects/TestProjects/Android/POSOfflineSqlite/gradle/libs.versions.toml"
+            line="23"
+            column="11"/>
+    </issue>
+
+    <issue
         id="LockedOrientationActivity"
         message="Expecting `android:screenOrientation=&quot;unspecified&quot;` or `&quot;fullSensor&quot;` for this activity so the user can use the application in any orientation and provide a great experience on Chrome OS devices"
         errorLine1="            android:screenOrientation=&quot;portrait&quot;>"
@@ -263,6 +329,28 @@
             file="src/main/AndroidManifest.xml"
             line="43"
             column="13"/>
+    </issue>
+
+    <issue
+        id="NewerVersionAvailable"
+        message="A newer version of org.jetbrains.kotlin.jvm than 2.2.10 is available: 2.5.0"
+        errorLine1="kotlin = &quot;2.2.10&quot;"
+        errorLine2="         ~~~~~~~~">
+        <location
+            file="$HOME/Documents/Projects/TestProjects/Android/POSOfflineSqlite/gradle/libs.versions.toml"
+            line="12"
+            column="10"/>
+    </issue>
+
+    <issue
+        id="NewerVersionAvailable"
+        message="A newer version of org.jetbrains.kotlin.plugin.compose than 2.2.10 is available: 2.5.0"
+        errorLine1="kotlin = &quot;2.2.10&quot;"
+        errorLine2="         ~~~~~~~~">
+        <location
+            file="$HOME/Documents/Projects/TestProjects/Android/POSOfflineSqlite/gradle/libs.versions.toml"
+            line="12"
+            column="10"/>
     </issue>
 
     <issue
@@ -345,23 +433,23 @@
     <issue
         id="Recycle"
         message="This `Cursor` should be freed up after use with `#close()`"
-        errorLine1="        Cursor res = sqLiteDatabase.rawQuery(&quot;select username from &quot;+ TableClass.user +&quot; &quot;+"
+        errorLine1="        val res = sqLiteDatabase.rawQuery("
+        errorLine2="                                 ~~~~~~~~">
+        <location
+            file="src/main/java/com/lupawktu/possqlite/user/UserProses.kt"
+            line="119"
+            column="34"/>
+    </issue>
+
+    <issue
+        id="Recycle"
+        message="This `Cursor` should be freed up after use with `#close()`"
+        errorLine1="        val cursor = sqLiteDatabase.rawQuery("
         errorLine2="                                    ~~~~~~~~">
         <location
-            file="src/main/java/com/lupawktu/possqlite/user/UserProses.java"
-            line="93"
+            file="src/main/java/com/lupawktu/possqlite/user/UserProses.kt"
+            line="129"
             column="37"/>
-    </issue>
-
-    <issue
-        id="Recycle"
-        message="This `Cursor` should be freed up after use with `#close()`"
-        errorLine1="        Cursor cursor = sqLiteDatabase.rawQuery(&quot;&quot; +"
-        errorLine2="                                       ~~~~~~~~">
-        <location
-            file="src/main/java/com/lupawktu/possqlite/user/UserProses.java"
-            line="102"
-            column="40"/>
     </issue>
 
     <issue

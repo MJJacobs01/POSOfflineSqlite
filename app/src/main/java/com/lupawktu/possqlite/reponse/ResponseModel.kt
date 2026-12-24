@@ -1,37 +1,20 @@
-package com.lupawktu.possqlite.reponse;
-
-import java.util.ArrayList;
+package com.lupawktu.possqlite.reponse
 
 /**
- * Created by Mind on 5/30/2017.
+ * Legacy response payload (data / pesan / code).
+ *
+ * Phase-02: converted from Java. `data` was a RAW java.util.ArrayList in
+ * Java; Kotlin cannot express raw types, so it becomes `ArrayList<*>?` —
+ * Java callers see `ArrayList<?>`. The three Java UI call sites that pass
+ * this into a typed `ArrayList<X>` parameter (DisplayStore, FragmentCategory
+ * x2) gained an explicit cast (interview decision 2026-12-24); erasure makes
+ * those casts no-ops, so runtime behaviour is unchanged.
+ *
+ * Getters/setters keep their legacy names (getPesan/setPesan/getCode/...)
+ * via Kotlin properties for Java interop.
  */
-
-public class ResponseModel {
-    private ArrayList<String> data;
-    private String pesan;
-    private int code;
-
-    public String getPesan() {
-        return pesan;
-    }
-
-    public void setPesan(String pesan) {
-        this.pesan = pesan;
-    }
-
-    public int getCode() {
-        return code;
-    }
-
-    public void setCode(int code) {
-        this.code = code;
-    }
-
-    public ArrayList getData() {
-        return data;
-    }
-
-    public void setData(ArrayList data) {
-        this.data = data;
-    }
+class ResponseModel {
+    var data: ArrayList<*>? = null
+    var pesan: String? = null
+    var code: Int = 0
 }

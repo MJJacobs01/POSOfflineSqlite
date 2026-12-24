@@ -1,72 +1,22 @@
-package com.lupawktu.possqlite.user;
-
+package com.lupawktu.possqlite.user
 
 /**
- * Created by Mind on 5/29/2017.
+ * Legacy user-row holder.
+ *
+ * Phase-02: converted from Java. The legacy shape was a JavaBean with
+ * nullable String fields + getters/setters; a Kotlin data class with
+ * nullable properties generates the same Java getters/setters
+ * (getUsername()/setUsername() &c.) and keeps the legacy field names
+ * (create_at, secret_key) for Java interop. Only [UserProses] references
+ * this class (verified by grep), so there are no external construction
+ * sites to worry about.
  */
-
-public class UserModel{
-    private String username;
-    private String name;
-    private String email;
-    private String level;
-    private String create_at;
-    private String password;
-    private String secret_key;
-
-    public String getUsername() {
-        return username;
-    }
-
-    public void setUsername(String username) {
-        this.username = username;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public String getCreate_at() {
-        return create_at;
-    }
-
-    public void setCreate_at(String create_at) {
-        this.create_at = create_at;
-    }
-
-    public String getPassword() {
-        return password;
-    }
-
-    public void setPassword(String password) {
-        this.password = password;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public String getSecret_key() {
-        return secret_key;
-    }
-
-    public void setSecret_key(String secret_key) {
-        this.secret_key = secret_key;
-    }
-
-    public String getLevel() {
-        return level;
-    }
-
-    public void setLevel(String level) {
-        this.level = level;
-    }
-}
+data class UserModel(
+    var username: String? = null,
+    var name: String? = null,
+    var email: String? = null,
+    var level: String? = null,
+    var create_at: String? = null,
+    var password: String? = null,
+    var secret_key: String? = null,
+)

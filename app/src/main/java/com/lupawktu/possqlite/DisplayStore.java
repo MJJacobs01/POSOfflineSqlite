@@ -71,7 +71,9 @@ public class DisplayStore extends AppCompatActivity implements ResponseView, Ada
 
     @Override
     public void success(ResponseModel model) {
-        BaseAdapter adapter = new DisplayStoreAdapter(this, model.getData());
+        // Phase-02: ResponseModel.getData() is ArrayList<?> (Kotlin can't
+        // express the legacy raw ArrayList); cast is a runtime no-op (erasure).
+        BaseAdapter adapter = new DisplayStoreAdapter(this, (ArrayList<StoreDetailModel>) model.getData());
         grid.setAdapter(adapter);
         grid.setOnItemClickListener(this);
     }

@@ -60,11 +60,20 @@ dependencies {
     implementation(libs.androidx.drawerlayout)
 
     // Unit tests: JUnit4 + coroutines-test + Turbine come from the
-    // pos.android.application convention's shared test stack.
+    // pos.android.application convention's shared test stack. Phase-02 adds
+    // Robolectric so the converted data/logic classes (SQLiteOpenHelper,
+    // SharedPreferences, Intents) can be tested on the JVM — same pattern
+    // and versions as :core:logging.
+    testImplementation(libs.robolectric)
+    testImplementation(libs.androidx.test.core)
 
     // Instrumentation tests (androidx.test; espresso pinned 3.8.0-alpha04 —
     // 3.7.0 crashes on API 37 devices, android-test#2507).
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.test.runner)
     androidTestImplementation(libs.androidx.espresso.core)
+    // UiAutomator: dismiss Android's system "Save password?" autofill prompt in
+    // LegacyFlowInstrumentedTest (it steals focus and stalls Espresso). See the
+    // catalog for why this is needed on API 35 devices.
+    androidTestImplementation(libs.androidx.uiautomator)
 }

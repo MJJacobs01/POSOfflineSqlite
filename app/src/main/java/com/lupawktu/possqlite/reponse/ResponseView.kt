@@ -1,10 +1,10 @@
-package com.lupawktu.possqlite.reponse;
+package com.lupawktu.possqlite.reponse
 
 /**
- * Created by Mind on 5/30/2017.
+ * Legacy success/failure callback. The Java UI classes (activities and
+ * fragments, still Java until phase 03) implement this interface unchanged.
  */
-
-public interface ResponseView {
-    void success(ResponseModel model);
-    void failure(ResponseModel model);
+interface ResponseView {
+    fun success(model: ResponseModel)
+    fun failure(model: ResponseModel)
 }

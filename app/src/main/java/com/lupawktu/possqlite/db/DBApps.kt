@@ -1,43 +1,41 @@
-package com.lupawktu.possqlite.db;
+package com.lupawktu.possqlite.db
 
-import android.content.Context;
-import android.database.sqlite.SQLiteDatabase;
-import android.database.sqlite.SQLiteOpenHelper;
-
-import com.lupawktu.possqlite.db.TableClass;
+import android.content.Context
+import android.database.sqlite.SQLiteDatabase
+import android.database.sqlite.SQLiteOpenHelper
 
 /**
- * Created by Mind on 5/29/2017.
+ * Legacy SQLiteOpenHelper: database file "dbPos", version 1, eight tables.
+ *
+ * Phase-02: converted from Java, behaviour-identical — same db name/version,
+ * same create order in onCreate, same drop-and-recreate order in onUpgrade.
+ * (onUpgrade is never exercised in practice: the app has only ever shipped
+ * version 1.)
  */
+class DBApps(context: Context) : SQLiteOpenHelper(context, "dbPos", null, 1) {
 
-public class DBApps extends SQLiteOpenHelper{
-    private TableClass tableClass = new TableClass();
-    public DBApps(Context context) {
-        super(context, "dbPos", null, 1);
+    private val tableClass = TableClass()
+
+    override fun onCreate(sqLiteDatabase: SQLiteDatabase) {
+        sqLiteDatabase.execSQL(tableClass.tbUserCreate)
+        sqLiteDatabase.execSQL(tableClass.tbStoreCreate)
+        sqLiteDatabase.execSQL(tableClass.tbDetailStoreCreate)
+        sqLiteDatabase.execSQL(tableClass.tbOrderCreate)
+        sqLiteDatabase.execSQL(tableClass.tbOrderDetailCreate)
+        sqLiteDatabase.execSQL(tableClass.tbCategoryProductCreate)
+        sqLiteDatabase.execSQL(tableClass.tbProductCreate)
+        sqLiteDatabase.execSQL(tableClass.tbDetailProduct)
     }
 
-    @Override
-    public void onCreate(SQLiteDatabase sqLiteDatabase) {
-        sqLiteDatabase.execSQL(tableClass.getTbUserCreate());
-        sqLiteDatabase.execSQL(tableClass.getTbStoreCreate());
-        sqLiteDatabase.execSQL(tableClass.getTbDetailStoreCreate());
-        sqLiteDatabase.execSQL(tableClass.getTbOrderCreate());
-        sqLiteDatabase.execSQL(tableClass.getTbOrderDetailCreate());
-        sqLiteDatabase.execSQL(tableClass.getTbCategoryProductCreate());
-        sqLiteDatabase.execSQL(tableClass.getTbProductCreate());
-        sqLiteDatabase.execSQL(tableClass.getTbDetailProduct());
-    }
-
-    @Override
-    public void onUpgrade(SQLiteDatabase sqLiteDatabase, int i, int i1) {
-        sqLiteDatabase.execSQL(tableClass.getTbUserDelete());
-        sqLiteDatabase.execSQL(tableClass.getTbOrderDelete());
-        sqLiteDatabase.execSQL(tableClass.getTbProductDelete());
-        sqLiteDatabase.execSQL(tableClass.getTbOrderDetailDelete());
-        sqLiteDatabase.execSQL(tableClass.getTbCategoryProductDelete());
-        sqLiteDatabase.execSQL(tableClass.getTbStoreDelete());
-        sqLiteDatabase.execSQL(tableClass.getTbDetailStoreDelete());
-        sqLiteDatabase.execSQL(tableClass.getTbDetailProductDelete());
-        onCreate(sqLiteDatabase);
+    override fun onUpgrade(sqLiteDatabase: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
+        sqLiteDatabase.execSQL(tableClass.tbUserDelete)
+        sqLiteDatabase.execSQL(tableClass.tbOrderDelete)
+        sqLiteDatabase.execSQL(tableClass.tbProductDelete)
+        sqLiteDatabase.execSQL(tableClass.tbOrderDetailDelete)
+        sqLiteDatabase.execSQL(tableClass.tbCategoryProductDelete)
+        sqLiteDatabase.execSQL(tableClass.tbStoreDelete)
+        sqLiteDatabase.execSQL(tableClass.tbDetailStoreDelete)
+        sqLiteDatabase.execSQL(tableClass.tbDetailProductDelete)
+        onCreate(sqLiteDatabase)
     }
 }

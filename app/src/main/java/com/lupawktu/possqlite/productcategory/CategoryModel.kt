@@ -1,44 +1,19 @@
-package com.lupawktu.possqlite.productcategory;
+package com.lupawktu.possqlite.productcategory
 
 /**
- * Created by Mind on 6/3/2017.
+ * Legacy category-row holder (the `category` table).
+ *
+ * Phase-02: converted from Java. JavaBean → Kotlin data class with nullable
+ * properties; same Java getters/setters and legacy field names preserved.
+ * Java UI (CategoryAdapter/FragmentCategory) only reads getName() and uses
+ * this as a list element — never constructs it — so the data class is safe.
+ *
+ * Note: the `category` table itself has a real schema bug (`primary_text`
+ * typo for PRIMARY KEY) — see TableClass; the column shape here is unaffected.
  */
-
-public class CategoryModel {
-    private String id_category;
-    private String id_store;
-    private String name;
-    private String create_at;
-
-    public String getId_category() {
-        return id_category;
-    }
-
-    public void setId_category(String id_category) {
-        this.id_category = id_category;
-    }
-
-    public String getId_store() {
-        return id_store;
-    }
-
-    public void setId_store(String id_store) {
-        this.id_store = id_store;
-    }
-
-    public String getCreate_at() {
-        return create_at;
-    }
-
-    public void setCreate_at(String create_at) {
-        this.create_at = create_at;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-}
+data class CategoryModel(
+    var id_category: String? = null,
+    var id_store: String? = null,
+    var name: String? = null,
+    var create_at: String? = null,
+)

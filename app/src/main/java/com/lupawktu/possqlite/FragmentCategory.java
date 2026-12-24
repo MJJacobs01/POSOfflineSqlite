@@ -68,13 +68,15 @@ public class FragmentCategory extends Fragment implements ResponseView {
     @Override
     public void success(final ResponseModel model) {
         nodata.setVisibility(View.GONE);
-        adapter = new CategoryAdapter(getActivity(), model.getData());
+        // Phase-02: ResponseModel.getData() is ArrayList<?> (Kotlin can't
+        // express the legacy raw ArrayList); casts are runtime no-ops (erasure).
+        adapter = new CategoryAdapter(getActivity(), (ArrayList<CategoryModel>) model.getData());
         listView.setAdapter(adapter);
         listView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
                 CharSequence[] menuItem = {"Edit", "Delete"};
-                showDialogMenu(i, menuItem, model.getData());
+                showDialogMenu(i, menuItem, (ArrayList<CategoryModel>) model.getData());
             }
         });
         adapter.notifyDataSetChanged();

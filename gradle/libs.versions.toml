@@ -47,6 +47,10 @@ junit = "4.13.2"
 androidxTestJunit = "1.3.0"
 androidxTestRunner = "1.7.0"
 espressoCore = "3.8.0-alpha04"
+# UiAutomator — LegacyFlowInstrumentedTest uses it to dismiss Android's system
+# "Save password?" autofill prompt (a separate window that steals focus and
+# stalls Espresso). 2.3.0 is the current stable.
+androidxUiAutomator = "2.3.0"
 
 [libraries]
 # --- Step-1 libraries (kept) ------------------------------------------------
@@ -61,6 +65,7 @@ junit = { group = "junit", name = "junit", version.ref = "junit" }
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "androidxTestJunit" }
 androidx-test-runner = { group = "androidx.test", name = "runner", version.ref = "androidxTestRunner" }
 androidx-espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espressoCore" }
+androidx-uiautomator = { group = "androidx.test.uiautomator", name = "uiautomator", version.ref = "androidxUiAutomator" }
 
 # --- Phase-01 baseline libraries --------------------------------------------
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }

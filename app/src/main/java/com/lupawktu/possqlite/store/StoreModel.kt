@@ -1,35 +1,15 @@
-package com.lupawktu.possqlite.store;
+package com.lupawktu.possqlite.store
 
 /**
- * Created by Mind on 6/1/2017.
+ * Legacy store-row holder (the `store` table).
+ *
+ * Phase-02: converted from Java. JavaBean → Kotlin data class with nullable
+ * properties; same Java getters/setters (getId_store()/setUsername() &c.)
+ * and legacy field names preserved for interop. Only [StoreProses] uses it
+ * (verified by grep).
  */
-
-public class StoreModel {
-    private String id_store;
-    private String username;
-    private String create_at;
-
-    public String getId_store() {
-        return id_store;
-    }
-
-    public void setId_store(String id_store) {
-        this.id_store = id_store;
-    }
-
-    public String getUsername() {
-        return username;
-    }
-
-    public void setUsername(String username) {
-        this.username = username;
-    }
-
-    public String getCreate_at() {
-        return create_at;
-    }
-
-    public void setCreate_at(String create_at) {
-        this.create_at = create_at;
-    }
-}
+data class StoreModel(
+    var id_store: String? = null,
+    var username: String? = null,
+    var create_at: String? = null,
+)
