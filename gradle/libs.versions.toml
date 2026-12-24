@@ -1,0 +1,42 @@
+# Version catalog — POSSQLite step-1 modernisation.
+#
+# Versions mirror the proven NotesPiQwen4 baseline (specs/HANDOFF-20261213.md §2):
+# AGP 9.5.3 / Gradle 9.6.0 / espresso pinned 3.8.0-alpha04 (3.7.0 crashes
+# instrumented tests on API 37 devices — android-test#2507).
+#
+# Later migration phases will add Kotlin/Compose/Hilt/Room/Nav3 entries and the
+# build-logic convention plugins; step 1 keeps a single :app module on Java.
+[versions]
+agp = "9.5.3"
+
+# AndroidX UI (replaces support libraries + design 26.0.0-alpha1).
+appcompat = "1.8.0"
+material = "1.14.0"
+annotation = "1.11.0"
+fragment = "1.9.2"
+viewpager = "1.1.0"
+drawerlayout = "1.2.0"
+
+# Test stack — androidx.test, junit 4.13.2. Espresso pinned per NotesPiQwen4
+# (see android-test#2507 above); runner/test-junit pinned to the proven
+# NotesPiQwen4 versions rather than newer alphas.
+junit = "4.13.2"
+androidxTestJunit = "1.3.0"
+androidxTestRunner = "1.7.0"
+espressoCore = "3.8.0-alpha04"
+
+[libraries]
+androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
+androidx-material = { group = "com.google.android.material", name = "material", version.ref = "material" }
+androidx-annotation = { group = "androidx.annotation", name = "annotation", version.ref = "annotation" }
+androidx-fragment = { group = "androidx.fragment", name = "fragment", version.ref = "fragment" }
+androidx-viewpager = { group = "androidx.viewpager", name = "viewpager", version.ref = "viewpager" }
+androidx-drawerlayout = { group = "androidx.drawerlayout", name = "drawerlayout", version.ref = "drawerlayout" }
+
+junit = { group = "junit", name = "junit", version.ref = "junit" }
+androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "androidxTestJunit" }
+androidx-test-runner = { group = "androidx.test", name = "runner", version.ref = "androidxTestRunner" }
+androidx-espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espressoCore" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }

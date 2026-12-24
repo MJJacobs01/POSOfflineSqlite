@@ -3,16 +3,16 @@ package com.lupawktu.possqlite;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
-import android.support.annotation.Nullable;
-import android.support.design.widget.FloatingActionButton;
-import android.support.design.widget.TabLayout;
-import android.support.v4.app.Fragment;
-import android.support.v4.app.FragmentManager;
-import android.support.v4.app.FragmentPagerAdapter;
-import android.support.v4.view.ViewPager;
-import android.support.v7.app.AlertDialog;
-import android.support.v7.app.AppCompatActivity;
-import android.support.v7.widget.Toolbar;
+import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
+import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
+import androidx.fragment.app.FragmentPagerAdapter;
+import androidx.viewpager.widget.ViewPager;
+import com.google.android.material.floatingactionbutton.FloatingActionButton;
+import com.google.android.material.tabs.TabLayout;
 import android.util.Log;
 import android.view.MenuItem;
 import android.view.View;
@@ -25,20 +25,13 @@ import com.lupawktu.possqlite.productcategory.PCProses;
 import com.lupawktu.possqlite.reponse.ResponseModel;
 import com.lupawktu.possqlite.reponse.ResponseView;
 
-import butterknife.BindView;
-import butterknife.ButterKnife;
-
 /**
  * Created by Mind on 6/3/2017.
  */
 public class ProductCategory extends AppCompatActivity implements View.OnClickListener, ResponseView {
-    @BindView(R.id.tab_layout)
     TabLayout tabLayout;
-    @BindView(R.id.viewPager)
     ViewPager viewPager;
-    @BindView(R.id.toolbar)
     Toolbar toolbar;
-    @BindView(R.id.fab_add)
     FloatingActionButton add;
 
     PCProses proses;
@@ -48,7 +41,10 @@ public class ProductCategory extends AppCompatActivity implements View.OnClickLi
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_product_n_category);
-        ButterKnife.bind(this);
+        tabLayout = findViewById(R.id.tab_layout);
+        viewPager = findViewById(R.id.viewPager);
+        toolbar = findViewById(R.id.toolbar);
+        add = findViewById(R.id.fab_add);
 
         setSupportActionBar(toolbar);
         getSupportActionBar().setTitle("Product & Category");

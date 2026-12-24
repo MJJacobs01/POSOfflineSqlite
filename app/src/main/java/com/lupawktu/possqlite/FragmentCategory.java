@@ -2,9 +2,9 @@ package com.lupawktu.possqlite;
 
 import android.content.DialogInterface;
 import android.os.Bundle;
-import android.support.annotation.Nullable;
-import android.support.v4.app.Fragment;
-import android.support.v7.app.AlertDialog;
+import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
+import androidx.fragment.app.Fragment;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -29,16 +29,11 @@ import org.json.JSONArray;
 
 import java.util.ArrayList;
 
-import butterknife.BindView;
-import butterknife.ButterKnife;
-
 /**
  * Created by Mind on 6/3/2017.
  */
 public class FragmentCategory extends Fragment implements ResponseView {
-    @BindView(R.id.list)
     ListView listView;
-    @BindView(R.id.nodata)
     TextView nodata;
 
     PCProses proses = new PCProses(this);
@@ -57,7 +52,8 @@ public class FragmentCategory extends Fragment implements ResponseView {
     @Override
     public void onViewCreated(View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        ButterKnife.bind(this, view);
+        listView = view.findViewById(R.id.list);
+        nodata = view.findViewById(R.id.nodata);
         dbApps = new DBApps(getActivity());
         sessionLogin = new SessionLogin(getActivity());
         defaultStore = new SetDefaultStore(getActivity());

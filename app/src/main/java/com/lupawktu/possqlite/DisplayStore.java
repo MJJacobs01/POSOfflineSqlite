@@ -4,9 +4,9 @@ import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
-import android.support.annotation.Nullable;
-import android.support.v7.app.AlertDialog;
-import android.support.v7.app.AppCompatActivity;
+import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.app.AppCompatActivity;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.AdapterView;
@@ -25,14 +25,10 @@ import com.lupawktu.possqlite.store.StoreProses;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-import butterknife.BindView;
-import butterknife.ButterKnife;
-
 /**
  * Created by Mind on 5/31/2017.
  */
 public class DisplayStore extends AppCompatActivity implements ResponseView, AdapterView.OnItemClickListener {
-    @BindView(R.id.grid)
     GridView grid;
 
     StoreProses proses = new StoreProses(this);
@@ -45,7 +41,7 @@ public class DisplayStore extends AppCompatActivity implements ResponseView, Ada
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_display_store);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        ButterKnife.bind(this);
+        grid = findViewById(R.id.grid);
         sessionLogin = new SessionLogin(this);
         sessionLogin.checkLogin();
         getDataDisplayStore();

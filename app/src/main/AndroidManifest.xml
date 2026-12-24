@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.lupawktu.possqlite">
+<!-- namespace moved to app/build.gradle.kts (AGP 8+ requirement). -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <application
         android:allowBackup="true"
@@ -9,6 +9,7 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
         <activity android:name="com.lupawktu.possqlite.LoginActivity"
+            android:exported="true"
             android:screenOrientation="portrait">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -18,20 +19,26 @@
         </activity>
 
         <activity android:name=".RegisterActivity"
+            android:exported="false"
             android:label="Create New Account"
             android:screenOrientation="portrait"/>
         <activity android:name=".CreateNewStore"
+            android:exported="false"
             android:label="Create New Store"
             android:screenOrientation="portrait"/>
         <activity android:name=".DisplayStore"
+            android:exported="false"
             android:label="My Store"
             android:screenOrientation="portrait"/>
         <activity android:name=".MainMenu"
+            android:exported="false"
             android:screenOrientation="portrait"/>
         <activity android:name=".ProductCategory"
+            android:exported="false"
             android:theme="@style/AppTheme.NoActionBar"
             android:screenOrientation="portrait"/>
         <activity android:name=".AddProductActivity"
+            android:exported="false"
             android:theme="@style/AppTheme.NoActionBar"
             android:screenOrientation="portrait"/>
     </application>

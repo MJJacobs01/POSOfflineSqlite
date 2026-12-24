@@ -1,30 +1,26 @@
 package com.lupawktu.possqlite;
 
 import android.os.Bundle;
-import android.support.annotation.Nullable;
-import android.support.v7.app.AppCompatActivity;
-import android.support.v7.widget.Toolbar;
+import androidx.annotation.Nullable;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.widget.RelativeLayout;
-
-import butterknife.BindView;
-import butterknife.ButterKnife;
 
 /**
  * Created by Mind on 6/4/2017.
  */
 public class AddProductActivity extends AppCompatActivity{
-    @BindView(R.id.toolbar)
     Toolbar toolbar;
-    @BindView(R.id.chooseCategory)
     RelativeLayout choose;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_add_product);
-        ButterKnife.bind(this);
+        toolbar = findViewById(R.id.toolbar);
+        choose = findViewById(R.id.chooseCategory);
         setSupportActionBar(toolbar);
         getSupportActionBar().setTitle("Add Product");
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);

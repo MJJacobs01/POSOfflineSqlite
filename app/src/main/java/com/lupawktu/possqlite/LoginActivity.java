@@ -1,7 +1,7 @@
 package com.lupawktu.possqlite;
 
 import android.content.Intent;
-import android.support.v7.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatActivity;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.View;
@@ -15,18 +15,11 @@ import com.lupawktu.possqlite.db.DBApps;
 import com.lupawktu.possqlite.reponse.ResponseModel;
 import com.lupawktu.possqlite.reponse.ResponseView;
 
-import butterknife.BindView;
-import butterknife.ButterKnife;
-
 public class LoginActivity extends AppCompatActivity implements View.OnClickListener, ResponseView {
-    @BindView(R.id.login)
     Button login;
-    @BindView(R.id.register)
     Button register;
 
-    @BindView(R.id.username)
     EditText username;
-    @BindView(R.id.password)
     EditText password;
 
     private DBApps dbApps = new DBApps(this);
@@ -38,7 +31,10 @@ public class LoginActivity extends AppCompatActivity implements View.OnClickList
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
-        ButterKnife.bind(this);
+        login = findViewById(R.id.login);
+        register = findViewById(R.id.register);
+        username = findViewById(R.id.username);
+        password = findViewById(R.id.password);
 
         sessionLogin = new SessionLogin(this);
         if(is_logged_in == sessionLogin.isLoggedIn()){
@@ -51,22 +47,22 @@ public class LoginActivity extends AppCompatActivity implements View.OnClickList
 
     @Override
     public void onClick(View view) {
-        switch (view.getId()){
-            case R.id.login:
-                String _username = username.getText().toString();
-                String _password = password.getText().toString();
+        // if/else instead of switch(R.id.*): AGP 9 generates non-final R
+        // fields (the android.nonFinalResIds opt-out is deprecated), so
+        // R.id.* is not a compile-time constant for case labels.
+        int id = view.getId();
+        if (id == R.id.login) {
+            String _username = username.getText().toString();
+            String _password = password.getText().toString();
 
-                if (!TextUtils.isEmpty(_username) && !TextUtils.isEmpty(_password)) {
-                    proses.checkLoginUser(_username, _password, dbApps);
-                } else {
-                    Toast.makeText(this,"Please check your username / password.", Toast.LENGTH_LONG).show();
-                }
-                break;
-
-            case R.id.register:
-                Intent a = new Intent(LoginActivity.this, RegisterActivity.class);
-                startActivity(a);
-                break;
+            if (!TextUtils.isEmpty(_username) && !TextUtils.isEmpty(_password)) {
+                proses.checkLoginUser(_username, _password, dbApps);
+            } else {
+                Toast.makeText(this,"Please check your username / password.", Toast.LENGTH_LONG).show();
+            }
+        } else if (id == R.id.register) {
+            Intent a = new Intent(LoginActivity.this, RegisterActivity.class);
+            startActivity(a);
         }
     }
 

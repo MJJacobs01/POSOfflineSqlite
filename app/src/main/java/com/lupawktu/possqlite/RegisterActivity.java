@@ -2,9 +2,9 @@ package com.lupawktu.possqlite;
 
 import android.content.DialogInterface;
 import android.os.Bundle;
-import android.support.annotation.Nullable;
-import android.support.v7.app.AlertDialog;
-import android.support.v7.app.AppCompatActivity;
+import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.app.AppCompatActivity;
 import android.text.TextUtils;
 import android.view.MenuItem;
 import android.view.View;
@@ -18,23 +18,15 @@ import com.lupawktu.possqlite.reponse.ResponseModel;
 import com.lupawktu.possqlite.user.UserProses;
 import com.lupawktu.possqlite.reponse.ResponseView;
 
-import butterknife.BindView;
-import butterknife.ButterKnife;
-
 /**
  * Created by Mind on 5/30/2017.
  */
 
 public class RegisterActivity extends AppCompatActivity implements ResponseView {
-    @BindView(R.id.register)
     Button register;
-    @BindView(R.id.username)
     EditText username;
-    @BindView(R.id.name)
     EditText name;
-    @BindView(R.id.email)
     EditText email;
-    @BindView(R.id.password)
     EditText password;
 
     UserProses proses = new UserProses(this);
@@ -43,7 +35,11 @@ public class RegisterActivity extends AppCompatActivity implements ResponseView 
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_register);
-        ButterKnife.bind(this);
+        register = findViewById(R.id.register);
+        username = findViewById(R.id.username);
+        name = findViewById(R.id.name);
+        email = findViewById(R.id.email);
+        password = findViewById(R.id.password);
 
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         register.setOnClickListener(new View.OnClickListener() {
